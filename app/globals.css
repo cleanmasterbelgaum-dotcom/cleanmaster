@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #071a33;
+  --color-navy-900: #0b2545;
+  --color-navy-800: #13335e;
+  --color-navy-700: #1d4479;
+  --color-brand-600: #1a6fd6;
+  --color-brand-500: #2f84e8;
+  --color-brand-100: #e3effc;
+  --color-brand-50: #f2f7fd;
+  --color-ink: #0f172a;
+  --color-muted: #5b6b82;
+  --color-line: #e5ebf3;
+  --color-whatsapp: #1fa855;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white text-ink antialiased;
+  }
+  ::selection {
+    @apply bg-brand-100 text-navy-900;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+  }
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-6;
+}
+@utility section {
+  @apply py-14 sm:py-16 lg:py-20;
+}
+@utility eyebrow {
+  @apply inline-flex items-center gap-1.5 rounded-full bg-cyan-100 px-3 py-1 text-[11px] font-bold tracking-[0.14em] text-cyan-800 uppercase;
+}
+@utility text-fresh {
+  @apply bg-linear-to-r from-brand-600 to-cyan-500 bg-clip-text text-transparent;
+}
+@utility h2 {
+  @apply mt-2 text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl;
+}
+@utility lead {
+  @apply mt-3 text-[15px] leading-relaxed text-muted sm:text-base;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition-colors duration-200;
+}
+@utility btn-primary {
+  @apply btn bg-linear-to-r from-brand-600 to-cyan-600 text-white shadow-md shadow-brand-600/25 hover:from-navy-800 hover:to-brand-600;
+}
+@utility btn-outline {
+  @apply btn border border-line bg-white text-navy-900 hover:border-brand-500 hover:text-brand-600;
+}
+@utility btn-navy {
+  @apply btn bg-navy-900 text-white hover:bg-navy-800;
+}
+@utility card {
+  @apply rounded-xl border border-line bg-white;
+}
+@utility field {
+  @apply w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm text-ink transition-colors placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 focus:outline-none aria-invalid:border-red-400 aria-invalid:focus:ring-red-100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
